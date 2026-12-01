@@ -2,6 +2,14 @@
 
 Aplikasi Sistem Pendukung Keputusan untuk perangkingan karyawan menggunakan metode MOORA dan Streamlit.
 
+## Deskripsi
+Sistem Pendukung Keputusan (SPK) Karyawan Terbaik merupakan aplikasi berbasis web yang digunakan untuk membantu proses penilaian dan pemeringkatan karyawan menggunakan metode Multi-Objective Optimization on the Basis of Ratio Analysis (MOORA).
+
+Aplikasi ini dikembangkan untuk menghasilkan perhitungan yang lebih objektif, terstruktur, dan transparan dalam menentukan karyawan terbaik berdasarkan beberapa kriteria penilaian.
+Demo Aplikasi
+
+https://spk-moora-karyawan.streamlit.app/
+
 ## Kriteria dan bobot awal
 
 | Kode | Kriteria | Bobot | Atribut |
@@ -13,6 +21,42 @@ Aplikasi Sistem Pendukung Keputusan untuk perangkingan karyawan menggunakan meto
 | C5 | Ketidakhadiran | 0.10 | Cost |
 
 Total bobot = 1.00. C1-C4 dinilai pada skala 1-100. C5 berisi jumlah hari tidak hadir pada periode penilaian.
+## Metode MOORA
+
+Tahapan perhitungan metode MOORA:
+1.Menentukan alternatif dan kriteria.
+2.Menentukan bobot setiap kriteria.
+3.Melakukan normalisasi matriks keputusan.
+4.Menghitung nilai optimasi berdasarkan kriteria benefit dan cost.
+5.Mengurutkan nilai akhir untuk menentukan peringkat karyawan.
+
+## Fitur Aplikasi
+
+1. Login Admin.
+2. Pengelolaan data karyawan.
+3. Input nilai berdasarkan kriteria.
+4. Perhitungan menggunakan metode MOORA.
+5. Hasil perankingan karyawan.
+6. Visualisasi hasil perhitungan.
+7. Import dan ekspor data CSV.
+8. Logout Admin.
+
+## Teknologi yang Digunakan
+
+1. Python
+2. Streamlit
+3. Pandas
+4. NumPy
+5. GitHub
+6. Streamlit Community Cloud
+
+## Struktur Proyek
+1. app.py — program utama dan antarmuka aplikasi.
+2. moora.py — fungsi perhitungan metode MOORA.
+3. requirements.txt — daftar kebutuhan library Python.
+4. README.md — dokumentasi proyek.
+5. notebook/ — notebook perhitungan MOORA.
+6. data/ — data contoh karyawan.
 
 ## Menjalankan aplikasi di komputer
 
@@ -53,3 +97,7 @@ Aplikasi akan terbuka di browser, biasanya pada `http://localhost:8501`.
 Normalisasi MOORA menggunakan pembagi akar jumlah kuadrat pada setiap kolom. Nilai optimasi dihitung dengan menjumlahkan nilai normalisasi terbobot untuk kriteria benefit lalu mengurangkan jumlah nilai normalisasi terbobot untuk kriteria cost. Nilai optimasi tertinggi mendapat peringkat pertama.
 
 Data Andi, Budi, Citra, Dedi, dan Eka di dalam proyek ini hanyalah data simulasi untuk menguji program, bukan hasil penilaian karyawan nyata.
+
+## Penutup
+
+Aplikasi ini diharapkan dapat membantu proses pengambilan keputusan dalam menentukan karyawan terbaik dengan menggunakan metode MOORA secara sistematis dan terkomputerisasi.
