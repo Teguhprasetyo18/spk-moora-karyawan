@@ -1,14 +1,68 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+import hmac
 from moora import calculate_moora, DEFAULT_CRITERIA, sample_data
 
-st.set_page_config(page_title="SPK Karyawan Terbaik - MOORA", page_icon="🏆", layout="wide")
+st.set_page_config(
+    page_title="SPK Karyawan Terbaik - MOORA",
+    page_icon="🏆",
+    layout="wide"
+)
 
+# =========================================================
+# LOGIN ADMIN
+# Atur username dan password melalui Streamlit Cloud Secrets.
+# Jangan menulis password langsung di file app.py.
+# =========================================================
+auth_config = st.secrets.get("auth", {})
+ADMIN_USERNAME = str(auth_config.get("username", "Teguh"))
+ADMIN_PASSWORD = str(auth_config.get("password", ""))
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.title("🔐 Login Admin")
+    st.caption("Sistem Pendukung Keputusan Karyawan Terbaik — Metode MOORA")
+
+    if not ADMIN_PASSWORD or ADMIN_PASSWORD == "GANTI_DENGAN_PASSWORD_KAMU":
+        st.error(
+            "Password admin belum diatur. Buka Streamlit Cloud → aplikasi → "
+            "Settings → Secrets, lalu isi bagian [auth] sesuai petunjuk."
+        )
+    else:
+        with st.form("admin_login"):
+            username_input = st.text_input("Username")
+            password_input = st.text_input("Password", type="password")
+            submitted = st.form_submit_button("Masuk", type="primary", use_container_width=True)
+
+        if submitted:
+            username_ok = hmac.compare_digest(username_input, ADMIN_USERNAME)
+            password_ok = hmac.compare_digest(password_input, ADMIN_PASSWORD)
+
+            if username_ok and password_ok:
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("Username atau password salah.")
+
+    st.stop()
+
+# =========================================================
+# DASHBOARD (hanya tampil setelah login berhasil)
+# =========================================================
 st.title("🏆 Sistem Pendukung Keputusan Karyawan Terbaik")
 st.caption("Metode MOORA (Multi-Objective Optimization on the basis of Ratio Analysis)")
 
 with st.sidebar:
+    st.header("Admin")
+    st.write(f"Login sebagai: **{ADMIN_USERNAME}**")
+    if st.button("Keluar / Logout", use_container_width=True):
+        st.session_state.authenticated = False
+        st.rerun()
+
+    st.divider()
     st.header("Pengaturan")
     st.write("Bobot awal sesuai rancangan proyek:")
     for c in DEFAULT_CRITERIA:
@@ -18,7 +72,11 @@ with st.sidebar:
 if "data" not in st.session_state:
     st.session_state.data = sample_data()
 
-tab1, tab2, tab3 = st.tabs(["📋 Data Penilaian", "🧮 Perhitungan MOORA", "📊 Hasil & Laporan"])
+tab1, tab2, tab3 = st.tabs([
+    "📋 Data Penilaian",
+    "🧮 Perhitungan MOORA",
+    "📊 Hasil & Laporan"
+])
 
 with tab1:
     st.subheader("Data alternatif dan penilaian")
@@ -110,4 +168,7 @@ with tab3:
             file_name="hasil_perangkingan_moora.csv",
             mime="text/csv",
         )
-        st.caption("Hasil ini merupakan keputusan berdasarkan data dan bobot yang dimasukkan. Validasi data penilaian sebelum menetapkan keputusan resmi.")
+        st.caption(
+            "Hasil ini merupakan keputusan berdasarkan data dan bobot yang dimasukkan. "
+            "Validasi data penilaian sebelum menetapkan keputusan resmi."
+        )
